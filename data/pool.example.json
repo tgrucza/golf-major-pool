@@ -1,0 +1,30 @@
+{
+  "tournament_id": "401811941",
+  "tournament_name": "Masters Tournament 2026",
+  "rules_text": "Each round, your team score is the sum of the four lowest stroke totals among your golfers that day. The pool total is the sum of those daily team scores across rounds 1–4. Lower total wins. Golfers who miss the cut contribute no score for rounds they do not complete.",
+  "best_n": 4,
+  "teams": [
+    {
+      "name": "Example Aces",
+      "golfers": [
+        { "name": "Scottie Scheffler", "espn_id": "9478" },
+        { "name": "Rory McIlroy", "espn_id": "3470" },
+        { "name": "Xander Schauffele", "espn_id": "10140" },
+        { "name": "Collin Morikawa", "espn_id": "10592" },
+        { "name": "Justin Thomas", "espn_id": "4848" },
+        { "name": "Jordan Spieth", "espn_id": "5467" }
+      ]
+    },
+    {
+      "name": "Example Birdies",
+      "golfers": [
+        { "name": "Jon Rahm", "espn_id": "9780" },
+        { "name": "Viktor Hovland", "espn_id": "4364873" },
+        { "name": "Patrick Cantlay", "espn_id": "6007" },
+        { "name": "Sam Burns", "espn_id": "9938" },
+        { "name": "Max Homa", "espn_id": "8973" },
+        { "name": "Tommy Fleetwood", "espn_id": "5539" }
+      ]
+    }
+  ]
+}

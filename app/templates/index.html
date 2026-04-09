@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ tournament_name }} — Pool</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>{{ tournament_name }}</h1>
+      <p class="meta" id="metaLine">Loading…</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="btnRefresh" class="btn">Refresh</button>
+      <label class="auto">
+        <input type="checkbox" id="chkAuto" />
+        Auto-refresh (90s)
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <div id="errorBox" class="error hidden" role="alert"></div>
+
+    <section class="card">
+      <h2>Standings</h2>
+      <div class="table-wrap">
+        <table class="standings">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Team</th>
+              <th>R1</th>
+              <th>R2</th>
+              <th>R3</th>
+              <th>R4</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Rules</h2>
+      <pre class="rules">{{ rules_text }}</pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Scores from ESPN (unofficial JSON). Tournament id in <code>data/pool.json</code>.</span>
+  </footer>
+
+  <script>
+    const metaLine = document.getElementById("metaLine");
+    const tbody = document.getElementById("standingsBody");
+    const errorBox = document.getElementById("errorBox");
+    const btnRefresh = document.getElementById("btnRefresh");
+    const chkAuto = document.getElementById("chkAuto");
+
+    function fmt(v) {
+      if (v === null || v === undefined) return "—";
+      const n = Number(v);
+      if (Number.isNaN(n)) return "—";
+      return n === Math.floor(n) ? String(Math.round(n)) : n.toFixed(1);
+    }
+
+    function setError(msg) {
+      if (!msg) {
+        errorBox.classList.add("hidden");
+        errorBox.textContent = "";
+        return;
+      }
+      errorBox.textContent = msg;
+      errorBox.classList.remove("hidden");
+    }
+
+    async function loadStandings(forceRefresh) {
+      btnRefresh.disabled = true;
+      setError("");
+      try {
+        const url = forceRefresh ? "/api/refresh" : "/api/standings";
+        const opt = forceRefresh ? { method: "POST" } : { method: "GET" };
+        const res = await fetch(url, opt);
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(payload.detail || res.statusText || "Request failed");
+        }
+        const t = new Date(payload.fetched_at_epoch * 1000);
+        metaLine.textContent =
+          payload.tournament_name +
+          " · " +
+          (payload.espn_status || "Status unknown") +
+          " · Updated " +
+          t.toLocaleString();
+        tbody.innerHTML = "";
+        const rows = payload.standings || [];
+        rows.forEach((row, i) => {
+          const tr = document.createElement("tr");
+          const rank = i + 1;
+          const r = row.round_totals || [];
+          tr.innerHTML =
+            "<td>" +
+            rank +
+            "</td>" +
+            "<td>" +
+            escapeHtml(row.team_name) +
+            "</td>" +
+            "<td>" +
+            fmt(r[0]) +
+            "</td>" +
+            "<td>" +
+            fmt(r[1]) +
+            "</td>" +
+            "<td>" +
+            fmt(r[2]) +
+            "</td>" +
+            "<td>" +
+            fmt(r[3]) +
+            "</td>" +
+            "<td><strong>" +
+            fmt(row.cumulative_total) +
+            "</strong></td>";
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        setError(e.message || String(e));
+      } finally {
+        btnRefresh.disabled = false;
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    btnRefresh.addEventListener("click", () => loadStandings(true));
+
+    let timer = null;
+    function syncAuto() {
+      if (timer) clearInterval(timer);
+      timer = null;
+      if (chkAuto.checked) {
+        timer = setInterval(() => loadStandings(false), 90000);
+      }
+    }
+    chkAuto.addEventListener("change", syncAuto);
+
+    loadStandings(false);
+  </script>
+</body>
+</html>
