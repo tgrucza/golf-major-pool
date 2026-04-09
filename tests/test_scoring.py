@@ -3,17 +3,18 @@ from app.pool_config import Golfer, PoolConfig, Team
 from app.scoring import _best_n_sum, score_team
 
 
-def test_best_n_sum_picks_lowest_four():
-    vals = [72.0, 71.0, 70.0, 69.0, 68.0, 80.0]
-    assert _best_n_sum(vals, 4) == 68 + 69 + 70 + 71
+def test_best_n_sum_picks_lowest_four_vs_par():
+    vals = [-5.0, -2.0, -1.0, -1.0, 0.0, 2.0]
+    assert _best_n_sum(vals, 4) == -5 + -2 + -1 + -1
 
 
 def test_best_n_sum_fewer_than_n():
-    vals = [72.0, 71.0, None]
-    assert _best_n_sum(vals, 4) == 72 + 71
+    vals = [-2.0, -1.0, None]
+    assert _best_n_sum(vals, 4) == -2 + -1
 
 
-def test_score_team_synthetic():
+def test_score_team_synthetic_vs_par():
+    """Best four vs par for round 1: -5, -2, -1, -1 (drop +2)."""
     lb = LeaderboardData(
         tournament_name="Test",
         status_text="In Progress",
@@ -24,31 +25,36 @@ def test_score_team_synthetic():
                 espn_id="1",
                 display_name="A",
                 to_par_display="E",
-                round_strokes=[70.0, None, None, None],
+                round_to_par=[-5.0, None, None, None],
+                round_strokes=[67.0, None, None, None],
             ),
             "2": GolferState(
                 espn_id="2",
                 display_name="B",
                 to_par_display="E",
-                round_strokes=[71.0, None, None, None],
+                round_to_par=[-2.0, None, None, None],
+                round_strokes=[70.0, None, None, None],
             ),
             "3": GolferState(
                 espn_id="3",
                 display_name="C",
                 to_par_display="E",
-                round_strokes=[72.0, None, None, None],
+                round_to_par=[-1.0, None, None, None],
+                round_strokes=[71.0, None, None, None],
             ),
             "4": GolferState(
                 espn_id="4",
                 display_name="D",
                 to_par_display="E",
-                round_strokes=[73.0, None, None, None],
+                round_to_par=[-1.0, None, None, None],
+                round_strokes=[71.0, None, None, None],
             ),
             "5": GolferState(
                 espn_id="5",
                 display_name="E",
                 to_par_display="E",
-                round_strokes=[80.0, None, None, None],
+                round_to_par=[2.0, None, None, None],
+                round_strokes=[74.0, None, None, None],
             ),
         },
     )
@@ -63,7 +69,7 @@ def test_score_team_synthetic():
         ],
     )
     row = score_team(team, lb, 4, 4)
-    assert row.round_totals[0] == 70 + 71 + 72 + 73
+    assert row.round_totals[0] == -9.0
     assert row.cumulative_total == row.round_totals[0]
     assert row.cut_pending is True
     assert row.disqualified is False
@@ -87,7 +93,7 @@ def test_parse_scoreboard_minimal():
                                 "athlete": {"displayName": "Test Player"},
                                 "score": "-1",
                                 "linescores": [
-                                    {"value": 71.0, "period": 1},
+                                    {"value": 71.0, "displayValue": "-1", "period": 1},
                                 ],
                             }
                         ]
@@ -100,6 +106,7 @@ def test_parse_scoreboard_minimal():
     assert lb.tournament_name == "Masters Tournament"
     assert "1" in lb.golfers
     assert lb.golfers["1"].round_strokes[0] == 71.0
+    assert lb.golfers["1"].round_to_par[0] == -1.0
 
 
 def test_dq_when_under_four_made_cut():
@@ -113,18 +120,21 @@ def test_dq_when_under_four_made_cut():
                 espn_id="1",
                 display_name="A",
                 to_par_display="E",
+                round_to_par=[None, None, -1.0, None],
                 round_strokes=[70.0, 70.0, 72.0, None],
             ),
             "2": GolferState(
                 espn_id="2",
                 display_name="B",
                 to_par_display="E",
+                round_to_par=[None, None, -1.0, None],
                 round_strokes=[71.0, 71.0, 73.0, None],
             ),
             "3": GolferState(
                 espn_id="3",
                 display_name="C",
                 to_par_display="E",
+                round_to_par=[None, None, -1.0, None],
                 round_strokes=[72.0, 72.0, 74.0, None],
             ),
         },

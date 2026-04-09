@@ -12,7 +12,8 @@ class GolferPickResult:
     espn_id: str | None
     matched: bool
     matched_display_name: str | None
-    round_strokes: list[float | None] = field(default_factory=lambda: [None, None, None, None])
+    """Score vs par for each round (R1..R4). Lower is better."""
+    round_to_par: list[float | None] = field(default_factory=lambda: [None, None, None, None])
 
 
 @dataclass
@@ -26,13 +27,13 @@ class TeamStanding:
     """True until round-3 scores exist anywhere on the leaderboard (cut is known)."""
     cut_pending: bool = False
     made_cut_count: int = 0
-    """5th-lowest Sunday (R4) stroke total among roster; tiebreaker when totals tie."""
+    """5th-best (lowest) Sunday (R4) score vs par; tiebreaker when totals tie."""
     tiebreaker_sunday_5th: float | None = None
 
 
 def _best_n_sum(values: list[float | None], n: int) -> float | None:
     """
-    Sum the best (lowest) n stroke counts for the round; ignore None.
+    Sum the best (lowest) n scores vs par for the round; ignore None.
     If fewer than n scores exist, sum all available scores.
     """
     nums = [v for v in values if v is not None]
@@ -46,21 +47,25 @@ def _best_n_sum(values: list[float | None], n: int) -> float | None:
 
 def _cut_resolved(leaderboard: LeaderboardData) -> bool:
     """After at least one player has posted a round-3 score, the cut is determined."""
-    return any(g.round_strokes[2] is not None for g in leaderboard.golfers.values())
+    for g in leaderboard.golfers.values():
+        if g.round_strokes[2] is not None or g.round_to_par[2] is not None:
+            return True
+    return False
 
 
 def _made_cut(st: GolferState) -> bool:
     r = st.round_strokes
-    return r[2] is not None or r[3] is not None
+    t = st.round_to_par
+    return r[2] is not None or r[3] is not None or t[2] is not None or t[3] is not None
 
 
-def _sunday_fifth_best_strokes(picks: list[GolferPickResult]) -> float | None:
-    """Lowest stroke counts on Sunday (R4); return 5th-lowest if at least five scores."""
+def _sunday_fifth_best_to_par(picks: list[GolferPickResult]) -> float | None:
+    """Lowest R4 scores vs par; return 5th-lowest if at least five Sunday scores."""
     sun: list[float] = []
     for p in picks:
         if not p.matched:
             continue
-        s = p.round_strokes[3]
+        s = p.round_to_par[3]
         if s is not None:
             sun.append(float(s))
     if len(sun) < 5:
@@ -88,7 +93,7 @@ def score_team(
                     espn_id=g.espn_id,
                     matched=False,
                     matched_display_name=None,
-                    round_strokes=[None, None, None, None],
+                    round_to_par=[None, None, None, None],
                 )
             )
             notes.append(f"No ESPN match for {g.name}.")
@@ -101,7 +106,7 @@ def score_team(
                 espn_id=g.espn_id,
                 matched=True,
                 matched_display_name=st.display_name,
-                round_strokes=list(st.round_strokes),
+                round_to_par=list(st.round_to_par),
             )
         )
 
@@ -116,7 +121,7 @@ def score_team(
 
     round_totals: list[float | None] = []
     for r in range(4):
-        vals = [p.round_strokes[r] for p in picks if p.matched]
+        vals = [p.round_to_par[r] for p in picks if p.matched]
         rt = _best_n_sum(vals, best_n)
         round_totals.append(rt)
 
@@ -125,7 +130,7 @@ def score_team(
     if parts:
         cum = float(sum(parts))
 
-    tiebreaker = _sunday_fifth_best_strokes(picks)
+    tiebreaker = _sunday_fifth_best_to_par(picks)
 
     if disqualified:
         cum = None
@@ -144,7 +149,7 @@ def score_team(
 
 
 def _sort_key(row: TeamStanding) -> tuple:
-    """Lower cumulative total wins; then lower Sunday 5th tiebreaker; DQ last."""
+    """Lower cumulative vs par wins; then lower Sunday 5th tiebreaker; DQ last."""
     name = row.team_name.lower()
     if row.disqualified:
         return (2, 1e12, 1e12, name)

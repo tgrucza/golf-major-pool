@@ -25,7 +25,7 @@
     <div id="errorBox" class="error hidden" role="alert"></div>
 
     <section class="card">
-      <h2>Standings</h2>
+      <h2>Standings <span class="units">(vs par)</span></h2>
       <div class="table-wrap">
         <table class="standings">
           <thead>
@@ -63,11 +63,18 @@
     const btnRefresh = document.getElementById("btnRefresh");
     const chkAuto = document.getElementById("chkAuto");
 
-    function fmt(v) {
+    /** Score vs par for display: E, -3, +2, or decimals when needed. */
+    function fmtPar(v) {
       if (v === null || v === undefined) return "—";
       const n = Number(v);
       if (Number.isNaN(n)) return "—";
-      return n === Math.floor(n) ? String(Math.round(n)) : n.toFixed(1);
+      if (Math.abs(n - Math.round(n)) > 1e-9) {
+        return (n > 0 ? "+" : "") + n.toFixed(1);
+      }
+      const i = Math.round(n);
+      if (i === 0) return "E";
+      if (i > 0) return "+" + i;
+      return String(i);
     }
 
     function setError(msg) {
@@ -110,7 +117,8 @@
             : String(row.made_cut_count ?? "—");
           const totalCell = row.disqualified
             ? "<strong>DQ</strong>"
-            : "<strong>" + fmt(row.cumulative_total) + "</strong>";
+            : "<strong>" + fmtPar(row.cumulative_total) + "</strong>";
+          const fmtR = fmtPar;
           tr.innerHTML =
             "<td>" +
             rank +
@@ -122,22 +130,22 @@
             cutCell +
             "</td>" +
             "<td>" +
-            fmt(r[0]) +
+            fmtR(r[0]) +
             "</td>" +
             "<td>" +
-            fmt(r[1]) +
+            fmtR(r[1]) +
             "</td>" +
             "<td>" +
-            fmt(r[2]) +
+            fmtR(r[2]) +
             "</td>" +
             "<td>" +
-            fmt(r[3]) +
+            fmtR(r[3]) +
             "</td>" +
             "<td>" +
             totalCell +
             "</td>" +
             "<td>" +
-            fmt(row.tiebreaker_sunday_5th) +
+            fmtR(row.tiebreaker_sunday_5th) +
             "</td>";
           tbody.appendChild(tr);
         });

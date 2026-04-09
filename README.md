@@ -1,6 +1,6 @@
 # Golf Major Pool
 
-Local web dashboard for a fantasy-style golf pool: it reads your team rosters from `data/pool.json`, pulls live scores from ESPN’s public JSON endpoints (unofficial, not a documented API), and ranks teams using **best four stroke totals per round**, **cumulative** across rounds 1–4.
+Local web dashboard for a fantasy-style golf pool: it reads your team rosters from `data/pool.json`, pulls live scores from ESPN’s public JSON endpoints (unofficial, not a documented API), and ranks teams using **best four scores vs par per round**, **cumulative** across rounds 1–4 (lower cumulative vs par wins).
 
 ## Setup
 

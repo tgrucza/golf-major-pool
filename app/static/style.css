@@ -103,6 +103,12 @@ main {
   font-size: 1.05rem;
 }
 
+.card h2 .units {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .table-wrap {
   overflow-x: auto;
 }

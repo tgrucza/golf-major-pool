@@ -30,7 +30,9 @@ class GolferState:
     espn_id: str
     display_name: str
     to_par_display: str | None
-    """Strokes per round index 0..3 (None if no score yet for that round)."""
+    """Score vs par per round (R1..R4). Lower is better. None if no score yet."""
+    round_to_par: list[float | None] = field(default_factory=lambda: [None, None, None, None])
+    """Strokes per round — kept for cut detection when vs-par is missing."""
     round_strokes: list[float | None] = field(default_factory=lambda: [None, None, None, None])
 
 
@@ -46,6 +48,21 @@ class LeaderboardData:
 _cache: tuple[float, LeaderboardData] | None = None
 
 
+def parse_display_to_par(display: str | None) -> float | None:
+    """Parse ESPN displayValue like '-5', 'E', '+2' to a number (vs par)."""
+    if display is None:
+        return None
+    s = display.strip().upper().replace("−", "-")
+    if s in ("E", "EVEN"):
+        return 0.0
+    if "CUT" in s:
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
 def _parse_round_strokes(linescores: list[dict[str, Any]] | None) -> list[float | None]:
     out: list[float | None] = [None, None, None, None]
     if not linescores:
@@ -58,6 +75,18 @@ def _parse_round_strokes(linescores: list[dict[str, Any]] | None) -> list[float 
             out[i] = float(val)
         except (TypeError, ValueError):
             continue
+    return out
+
+
+def _parse_round_to_par(linescores: list[dict[str, Any]] | None) -> list[float | None]:
+    out: list[float | None] = [None, None, None, None]
+    if not linescores:
+        return out
+    for i, ls in enumerate(linescores[:4]):
+        dv = ls.get("displayValue")
+        p = parse_display_to_par(dv)
+        if p is not None:
+            out[i] = p
     return out
 
 
@@ -93,10 +122,12 @@ def parse_scoreboard_payload(data: dict[str, Any], fetched_at: float) -> Leaderb
         if not isinstance(linescores, list):
             linescores = []
         round_strokes = _parse_round_strokes(linescores)
+        round_to_par = _parse_round_to_par(linescores)
         golfers[aid] = GolferState(
             espn_id=aid,
             display_name=display,
             to_par_display=c.get("score"),
+            round_to_par=round_to_par,
             round_strokes=round_strokes,
         )
 

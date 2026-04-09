@@ -59,6 +59,7 @@ async def api_standings():
             "fetched_at_epoch": lb.fetched_at_epoch,
             "best_n": cfg.best_n,
             "min_cut_makers": cfg.min_cut_makers,
+            "score_units": "to_par",
             "standings": [_serialize_team(r) for r in rows],
         }
     )
@@ -85,7 +86,7 @@ def _serialize_team(row: TeamStanding) -> dict:
                 "espn_id": g.espn_id,
                 "matched": g.matched,
                 "matched_display_name": g.matched_display_name,
-                "round_strokes": g.round_strokes,
+                "round_to_par": g.round_to_par,
             }
             for g in row.golfers
         ],
