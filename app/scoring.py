@@ -22,6 +22,12 @@ class TeamStanding:
     cumulative_total: float | None
     golfers: list[GolferPickResult]
     notes: list[str]
+    disqualified: bool = False
+    """True until round-3 scores exist anywhere on the leaderboard (cut is known)."""
+    cut_pending: bool = False
+    made_cut_count: int = 0
+    """5th-lowest Sunday (R4) stroke total among roster; tiebreaker when totals tie."""
+    tiebreaker_sunday_5th: float | None = None
 
 
 def _best_n_sum(values: list[float | None], n: int) -> float | None:
@@ -38,14 +44,41 @@ def _best_n_sum(values: list[float | None], n: int) -> float | None:
     return float(sum(use))
 
 
+def _cut_resolved(leaderboard: LeaderboardData) -> bool:
+    """After at least one player has posted a round-3 score, the cut is determined."""
+    return any(g.round_strokes[2] is not None for g in leaderboard.golfers.values())
+
+
+def _made_cut(st: GolferState) -> bool:
+    r = st.round_strokes
+    return r[2] is not None or r[3] is not None
+
+
+def _sunday_fifth_best_strokes(picks: list[GolferPickResult]) -> float | None:
+    """Lowest stroke counts on Sunday (R4); return 5th-lowest if at least five scores."""
+    sun: list[float] = []
+    for p in picks:
+        if not p.matched:
+            continue
+        s = p.round_strokes[3]
+        if s is not None:
+            sun.append(float(s))
+    if len(sun) < 5:
+        return None
+    sun.sort()
+    return sun[4]
+
+
 def score_team(
     team: Team,
     leaderboard: LeaderboardData,
     best_n: int,
+    min_cut_makers: int,
 ) -> TeamStanding:
     picks: list[GolferPickResult] = []
     notes: list[str] = []
 
+    made_cut_count = 0
     for g in team.golfers:
         st = match_golfer_to_espn(g.name, g.espn_id, leaderboard)
         if st is None:
@@ -60,6 +93,8 @@ def score_team(
             )
             notes.append(f"No ESPN match for {g.name}.")
             continue
+        if _made_cut(st):
+            made_cut_count += 1
         picks.append(
             GolferPickResult(
                 name=g.name,
@@ -68,6 +103,15 @@ def score_team(
                 matched_display_name=st.display_name,
                 round_strokes=list(st.round_strokes),
             )
+        )
+
+    cut_ok = _cut_resolved(leaderboard)
+
+    disqualified = False
+    if cut_ok and made_cut_count < min_cut_makers:
+        disqualified = True
+        notes.append(
+            f"DQ: only {made_cut_count} golfer(s) made the cut; need {min_cut_makers}."
         )
 
     round_totals: list[float | None] = []
@@ -81,23 +125,46 @@ def score_team(
     if parts:
         cum = float(sum(parts))
 
+    tiebreaker = _sunday_fifth_best_strokes(picks)
+
+    if disqualified:
+        cum = None
+
     return TeamStanding(
         team_name=team.name,
         round_totals=round_totals,
         cumulative_total=cum,
         golfers=picks,
         notes=notes,
+        disqualified=disqualified,
+        cut_pending=not cut_ok,
+        made_cut_count=made_cut_count,
+        tiebreaker_sunday_5th=tiebreaker if not disqualified else None,
     )
 
 
+def _sort_key(row: TeamStanding) -> tuple:
+    """Lower cumulative total wins; then lower Sunday 5th tiebreaker; DQ last."""
+    name = row.team_name.lower()
+    if row.disqualified:
+        return (2, 1e12, 1e12, name)
+    total = row.cumulative_total
+    if total is None:
+        t = 1e12
+    else:
+        t = float(total)
+    tb = row.tiebreaker_sunday_5th
+    if tb is None:
+        tb_key = 1e12
+    else:
+        tb_key = float(tb)
+    return (0, t, tb_key, name)
+
+
 def compute_standings(config: PoolConfig, leaderboard: LeaderboardData) -> list[TeamStanding]:
-    rows = [score_team(t, leaderboard, config.best_n) for t in config.teams]
-
-    def sort_key(row: TeamStanding) -> tuple[float, str]:
-        total = row.cumulative_total
-        if total is None:
-            return (1e9, row.team_name)
-        return (total, row.team_name)
-
-    rows.sort(key=sort_key)
+    rows = [
+        score_team(t, leaderboard, config.best_n, config.min_cut_makers)
+        for t in config.teams
+    ]
+    rows.sort(key=_sort_key)
     return rows

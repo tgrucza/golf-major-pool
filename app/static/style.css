@@ -128,9 +128,17 @@ table.standings th {
   letter-spacing: 0.03em;
 }
 
-table.standings td:nth-child(n + 3) {
+table.standings td:nth-child(n + 4) {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+tr.row-dq td {
+  opacity: 0.85;
+}
+
+tr.row-dq td:nth-child(2) {
+  font-style: italic;
 }
 
 .rules {

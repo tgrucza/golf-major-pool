@@ -32,11 +32,13 @@
             <tr>
               <th>Rank</th>
               <th>Team</th>
+              <th>Cut</th>
               <th>R1</th>
               <th>R2</th>
               <th>R3</th>
               <th>R4</th>
               <th>Total</th>
+              <th>Sun TB</th>
             </tr>
           </thead>
           <tbody id="standingsBody"></tbody>
@@ -100,14 +102,24 @@
         const rows = payload.standings || [];
         rows.forEach((row, i) => {
           const tr = document.createElement("tr");
+          if (row.disqualified) tr.classList.add("row-dq");
           const rank = i + 1;
           const r = row.round_totals || [];
+          const cutCell = row.cut_pending
+            ? "TBD"
+            : String(row.made_cut_count ?? "—");
+          const totalCell = row.disqualified
+            ? "<strong>DQ</strong>"
+            : "<strong>" + fmt(row.cumulative_total) + "</strong>";
           tr.innerHTML =
             "<td>" +
             rank +
             "</td>" +
             "<td>" +
             escapeHtml(row.team_name) +
+            "</td>" +
+            "<td>" +
+            cutCell +
             "</td>" +
             "<td>" +
             fmt(r[0]) +
@@ -121,9 +133,12 @@
             "<td>" +
             fmt(r[3]) +
             "</td>" +
-            "<td><strong>" +
-            fmt(row.cumulative_total) +
-            "</strong></td>";
+            "<td>" +
+            totalCell +
+            "</td>" +
+            "<td>" +
+            fmt(row.tiebreaker_sunday_5th) +
+            "</td>";
           tbody.appendChild(tr);
         });
       } catch (e) {

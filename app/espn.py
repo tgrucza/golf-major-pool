@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 import time
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -9,9 +10,17 @@ import httpx
 
 ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard"
 
+NAME_ALIASES: dict[str, str] = {
+    "xabder schauffele": "xander schauffele",
+}
+
 
 def normalize_name(name: str) -> str:
-    s = name.strip().lower()
+    """Lowercase, collapse spaces, strip accents (e.g. Å -> A) for matching."""
+    s = name.strip()
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    s = s.lower()
     s = re.sub(r"\s+", " ", s)
     return s
 
@@ -134,7 +143,8 @@ def match_golfer_to_espn(
     if roster_espn_id and roster_espn_id in leaderboard.golfers:
         return leaderboard.golfers[roster_espn_id]
 
-    target = normalize_name(roster_name)
+    norm = normalize_name(roster_name)
+    target = NAME_ALIASES.get(norm, norm)
     for g in leaderboard.golfers.values():
         if normalize_name(g.display_name) == target:
             return g

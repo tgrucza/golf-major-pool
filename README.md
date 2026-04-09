@@ -16,6 +16,16 @@ pip install -r requirements.txt
 
 3. Configure your pool. Copy `data/pool.example.json` to `data/pool.json` if you do not already have one, then edit team names, golfer names, and optional `espn_id` fields. IDs are the most reliable way to match players; you can copy them from ESPN player URLs or from the tournament leaderboard JSON.
 
+### Import from Excel
+
+If you have a spreadsheet with columns `Entrant`, `Golfer 1` … `Golfer 6`, generate `data/pool.json` (and resolve ESPN ids from the live leaderboard) with:
+
+```powershell
+python scripts/import_pool_xlsx.py "C:\path\to\your\sheet.xlsx"
+```
+
+Add typo aliases in `scripts/import_pool_xlsx.py` (`ALIASES`) if a name does not match ESPN.
+
 4. Set `tournament_id` to the ESPN event id for the tournament you are tracking (for the 2026 Masters, the id is `401811941`).
 
 Optional: copy `.env.example` to `.env` and set `POOL_PATH`, `PORT`, or `ESPN_CACHE_SECONDS`.

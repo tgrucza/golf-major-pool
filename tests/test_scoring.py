@@ -62,9 +62,11 @@ def test_score_team_synthetic():
             Golfer(name="E", espn_id="5"),
         ],
     )
-    row = score_team(team, lb, 4)
+    row = score_team(team, lb, 4, 4)
     assert row.round_totals[0] == 70 + 71 + 72 + 73
     assert row.cumulative_total == row.round_totals[0]
+    assert row.cut_pending is True
+    assert row.disqualified is False
 
 
 def test_parse_scoreboard_minimal():
@@ -98,6 +100,48 @@ def test_parse_scoreboard_minimal():
     assert lb.tournament_name == "Masters Tournament"
     assert "1" in lb.golfers
     assert lb.golfers["1"].round_strokes[0] == 71.0
+
+
+def test_dq_when_under_four_made_cut():
+    lb = LeaderboardData(
+        tournament_name="Test",
+        status_text="In Progress",
+        fetched_at_epoch=0.0,
+        raw_event={},
+        golfers={
+            "1": GolferState(
+                espn_id="1",
+                display_name="A",
+                to_par_display="E",
+                round_strokes=[70.0, 70.0, 72.0, None],
+            ),
+            "2": GolferState(
+                espn_id="2",
+                display_name="B",
+                to_par_display="E",
+                round_strokes=[71.0, 71.0, 73.0, None],
+            ),
+            "3": GolferState(
+                espn_id="3",
+                display_name="C",
+                to_par_display="E",
+                round_strokes=[72.0, 72.0, 74.0, None],
+            ),
+        },
+    )
+    team = Team(
+        name="T1",
+        golfers=[
+            Golfer(name="A", espn_id="1"),
+            Golfer(name="B", espn_id="2"),
+            Golfer(name="C", espn_id="3"),
+        ],
+    )
+    row = score_team(team, lb, 4, 4)
+    assert row.cut_pending is False
+    assert row.made_cut_count == 3
+    assert row.disqualified is True
+    assert row.cumulative_total is None
 
 
 def test_pool_config_roundtrip():

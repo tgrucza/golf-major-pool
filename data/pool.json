@@ -1,29 +1,2126 @@
 {
   "tournament_id": "401811941",
   "tournament_name": "Masters Tournament 2026",
-  "rules_text": "Each round, your team score is the sum of the four lowest stroke totals among your golfers that day. The pool total is the sum of those daily team scores across rounds 1–4. Lower total wins. Golfers who miss the cut contribute no score for rounds they do not complete.",
+  "rules_text": "Scoring:\n• At the end of each round, the best four scores of your selected golfers will be totaled\n• The best cumulative 4 day score will be the winner\n• All entries must have at least 4 selected golfers make the cut or the entry will be DQ'd\n• Tiebreaker -- In the event of a tie for the total pool, the entrants 5th best golfer score on Sunday will be used to determine the winner. If the tie is not broken after this, the money will be split between the tied participants.",
   "best_n": 4,
+  "min_cut_makers": 4,
   "teams": [
     {
-      "name": "Example Aces",
+      "name": "Abbot Wallenborn",
       "golfers": [
-        { "name": "Scottie Scheffler", "espn_id": "9478" },
-        { "name": "Rory McIlroy", "espn_id": "3470" },
-        { "name": "Xander Schauffele", "espn_id": "10140" },
-        { "name": "Collin Morikawa", "espn_id": "10592" },
-        { "name": "Justin Thomas", "espn_id": "4848" },
-        { "name": "Jordan Spieth", "espn_id": "5467" }
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        }
       ]
     },
     {
-      "name": "Example Birdies",
+      "name": "Alex Robinette",
       "golfers": [
-        { "name": "Jon Rahm", "espn_id": "9780" },
-        { "name": "Viktor Hovland", "espn_id": "4364873" },
-        { "name": "Patrick Cantlay", "espn_id": "6007" },
-        { "name": "Sam Burns", "espn_id": "9938" },
-        { "name": "Max Homa", "espn_id": "8973" },
-        { "name": "Tommy Fleetwood", "espn_id": "5539" }
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Jon Rahm",
+          "espn_id": "9780"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Viktor Hovland",
+          "espn_id": "4364873"
+        },
+        {
+          "name": "Corey Conners",
+          "espn_id": "9126"
+        },
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        }
+      ]
+    },
+    {
+      "name": "Alexandra Russell",
+      "golfers": [
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Cameron Smith",
+          "espn_id": "9131"
+        },
+        {
+          "name": "Jake Knapp",
+          "espn_id": "9843"
+        }
+      ]
+    },
+    {
+      "name": "Andy Rachlin",
+      "golfers": [
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        }
+      ]
+    },
+    {
+      "name": "anni blankenship",
+      "golfers": [
+        {
+          "name": "Russell Henley",
+          "espn_id": "5409"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        },
+        {
+          "name": "Corey Conners",
+          "espn_id": "9126"
+        }
+      ]
+    },
+    {
+      "name": "Ben Carew",
+      "golfers": [
+        {
+          "name": "Cameron Young",
+          "espn_id": "4425906"
+        },
+        {
+          "name": "Bryson DeChambeau",
+          "espn_id": "10046"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Jake Knapp",
+          "espn_id": "9843"
+        },
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        },
+        {
+          "name": "Si Woo Kim",
+          "espn_id": "7081"
+        }
+      ]
+    },
+    {
+      "name": "Ben Niles",
+      "golfers": [
+        {
+          "name": "Harris English",
+          "espn_id": "5408"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Sam Stevens",
+          "espn_id": "4426181"
+        },
+        {
+          "name": "Gary Woodland",
+          "espn_id": "3550"
+        },
+        {
+          "name": "Daniel Berger",
+          "espn_id": "9025"
+        }
+      ]
+    },
+    {
+      "name": "Bill Little Sr",
+      "golfers": [
+        {
+          "name": "Robert MacIntyre",
+          "espn_id": "11378"
+        },
+        {
+          "name": "J.J. Spaun",
+          "espn_id": "10166"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        }
+      ]
+    },
+    {
+      "name": "Billy Little",
+      "golfers": [
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        }
+      ]
+    },
+    {
+      "name": "Brendan Jones",
+      "golfers": [
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Jon Rahm",
+          "espn_id": "9780"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        }
+      ]
+    },
+    {
+      "name": "Brett Davis",
+      "golfers": [
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Cameron Young",
+          "espn_id": "4425906"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Nicolai Højgaard",
+          "espn_id": "11250"
+        },
+        {
+          "name": "Gary Woodland",
+          "espn_id": "3550"
+        }
+      ]
+    },
+    {
+      "name": "Brian Burnett",
+      "golfers": [
+        {
+          "name": "Robert MacIntyre",
+          "espn_id": "11378"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Jacob Bridgeman",
+          "espn_id": "5054388"
+        }
+      ]
+    },
+    {
+      "name": "Brian Carew",
+      "golfers": [
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Harris English",
+          "espn_id": "5408"
+        },
+        {
+          "name": "Gary Woodland",
+          "espn_id": "3550"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Jake Knapp",
+          "espn_id": "9843"
+        }
+      ]
+    },
+    {
+      "name": "Brian Jacobs",
+      "golfers": [
+        {
+          "name": "Russell Henley",
+          "espn_id": "5409"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        },
+        {
+          "name": "Jason Day",
+          "espn_id": "1680"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        }
+      ]
+    },
+    {
+      "name": "Cameron Kurek",
+      "golfers": [
+        {
+          "name": "Bryson DeChambeau",
+          "espn_id": "10046"
+        },
+        {
+          "name": "Jon Rahm",
+          "espn_id": "9780"
+        },
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        }
+      ]
+    },
+    {
+      "name": "Caroline Wheeler",
+      "golfers": [
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        },
+        {
+          "name": "Max Homa",
+          "espn_id": "8973"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        },
+        {
+          "name": "Sam Burns",
+          "espn_id": "9938"
+        }
+      ]
+    },
+    {
+      "name": "Charlie Natoli",
+      "golfers": [
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Cameron Young",
+          "espn_id": "4425906"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        }
+      ]
+    },
+    {
+      "name": "Chase Westenfelder",
+      "golfers": [
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        },
+        {
+          "name": "Cameron Young",
+          "espn_id": "4425906"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Chris Gotterup",
+          "espn_id": "4690755"
+        }
+      ]
+    },
+    {
+      "name": "christopher kienzle",
+      "golfers": [
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Alex Noren",
+          "espn_id": "3832"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Maverick McNealy",
+          "espn_id": "9530"
+        }
+      ]
+    },
+    {
+      "name": "Colin Warner",
+      "golfers": [
+        {
+          "name": "Robert MacIntyre",
+          "espn_id": "11378"
+        },
+        {
+          "name": "Chris Gotterup",
+          "espn_id": "4690755"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Patrick Cantlay",
+          "espn_id": "6007"
+        },
+        {
+          "name": "Sungjae Im",
+          "espn_id": "11382"
+        }
+      ]
+    },
+    {
+      "name": "Damian Bounvarith",
+      "golfers": [
+        {
+          "name": "Collin Morikawa",
+          "espn_id": "10592"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Jason Day",
+          "espn_id": "1680"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        }
+      ]
+    },
+    {
+      "name": "Dani Sullivan",
+      "golfers": [
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Max Greyserman",
+          "espn_id": "11101"
+        }
+      ]
+    },
+    {
+      "name": "Daniel Amess",
+      "golfers": [
+        {
+          "name": "Collin Morikawa",
+          "espn_id": "10592"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        },
+        {
+          "name": "Harris English",
+          "espn_id": "5408"
+        },
+        {
+          "name": "Si Woo Kim",
+          "espn_id": "7081"
+        }
+      ]
+    },
+    {
+      "name": "Daniel Redgate",
+      "golfers": [
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Cameron Young",
+          "espn_id": "4425906"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Tyrrell Hatton",
+          "espn_id": "5553"
+        },
+        {
+          "name": "Jake Knapp",
+          "espn_id": "9843"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        }
+      ]
+    },
+    {
+      "name": "Dave Dallas",
+      "golfers": [
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Corey Conners",
+          "espn_id": "9126"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        }
+      ]
+    },
+    {
+      "name": "David Pratt",
+      "golfers": [
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Tyrrell Hatton",
+          "espn_id": "5553"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        }
+      ]
+    },
+    {
+      "name": "Deborah Natoli",
+      "golfers": [
+        {
+          "name": "J.J. Spaun",
+          "espn_id": "10166"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Jacob Bridgeman",
+          "espn_id": "5054388"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Sam Burns",
+          "espn_id": "9938"
+        }
+      ]
+    },
+    {
+      "name": "Don Fernandes",
+      "golfers": [
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Robert MacIntyre",
+          "espn_id": "11378"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Marco Penge",
+          "espn_id": "4585549"
+        },
+        {
+          "name": "Gary Woodland",
+          "espn_id": "3550"
+        }
+      ]
+    },
+    {
+      "name": "Elaine Carew",
+      "golfers": [
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Cameron Smith",
+          "espn_id": "9131"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Kurt Kitayama",
+          "espn_id": "10364"
+        },
+        {
+          "name": "Wyndham Clark",
+          "espn_id": "11119"
+        }
+      ]
+    },
+    {
+      "name": "Emily Natoli",
+      "golfers": [
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Justin Thomas",
+          "espn_id": "4848"
+        },
+        {
+          "name": "Keegan Bradley",
+          "espn_id": "4513"
+        },
+        {
+          "name": "Jason Day",
+          "espn_id": "1680"
+        }
+      ]
+    },
+    {
+      "name": "George Tracy",
+      "golfers": [
+        {
+          "name": "Rory McIlroy",
+          "espn_id": "3470"
+        },
+        {
+          "name": "Bryson DeChambeau",
+          "espn_id": "10046"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Marco Penge",
+          "espn_id": "4585549"
+        },
+        {
+          "name": "Rasmus Neergaard-Petersen",
+          "espn_id": "4858859"
+        },
+        {
+          "name": "Sungjae Im",
+          "espn_id": "11382"
+        }
+      ]
+    },
+    {
+      "name": "Greg Henson",
+      "golfers": [
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        }
+      ]
+    },
+    {
+      "name": "Hub Blankenship",
+      "golfers": [
+        {
+          "name": "Sepp Straka",
+          "espn_id": "8961"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Maverick McNealy",
+          "espn_id": "9530"
+        },
+        {
+          "name": "Jacob Bridgeman",
+          "espn_id": "5054388"
+        }
+      ]
+    },
+    {
+      "name": "Jack Nugent",
+      "golfers": [
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Viktor Hovland",
+          "espn_id": "4364873"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        },
+        {
+          "name": "Daniel Berger",
+          "espn_id": "9025"
+        },
+        {
+          "name": "Gary Woodland",
+          "espn_id": "3550"
+        }
+      ]
+    },
+    {
+      "name": "Jackson Brazell",
+      "golfers": [
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Jon Rahm",
+          "espn_id": "9780"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        },
+        {
+          "name": "Corey Conners",
+          "espn_id": "9126"
+        }
+      ]
+    },
+    {
+      "name": "Jeff Bogdan",
+      "golfers": [
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        },
+        {
+          "name": "Sam Burns",
+          "espn_id": "9938"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Bryson DeChambeau",
+          "espn_id": "10046"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        }
+      ]
+    },
+    {
+      "name": "John Carew",
+      "golfers": [
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        },
+        {
+          "name": "Corey Conners",
+          "espn_id": "9126"
+        }
+      ]
+    },
+    {
+      "name": "John Dugan",
+      "golfers": [
+        {
+          "name": "Brooks Koepka",
+          "espn_id": "6798"
+        },
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Sepp Straka",
+          "espn_id": "8961"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Corey Conners",
+          "espn_id": "9126"
+        },
+        {
+          "name": "Harris English",
+          "espn_id": "5408"
+        }
+      ]
+    },
+    {
+      "name": "Jordan Watson",
+      "golfers": [
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Patrick Cantlay",
+          "espn_id": "6007"
+        },
+        {
+          "name": "Nicolai Højgaard",
+          "espn_id": "11250"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        }
+      ]
+    },
+    {
+      "name": "Joseph Sheppard",
+      "golfers": [
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Rory McIlroy",
+          "espn_id": "3470"
+        },
+        {
+          "name": "Cameron Young",
+          "espn_id": "4425906"
+        },
+        {
+          "name": "Corey Conners",
+          "espn_id": "9126"
+        },
+        {
+          "name": "Gary Woodland",
+          "espn_id": "3550"
+        },
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        }
+      ]
+    },
+    {
+      "name": "JP Rafferty",
+      "golfers": [
+        {
+          "name": "Justin Thomas",
+          "espn_id": "4848"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Cameron Young",
+          "espn_id": "4425906"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        },
+        {
+          "name": "Keegan Bradley",
+          "espn_id": "4513"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        }
+      ]
+    },
+    {
+      "name": "Julie Carew",
+      "golfers": [
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Cameron Smith",
+          "espn_id": "9131"
+        },
+        {
+          "name": "Corey Conners",
+          "espn_id": "9126"
+        },
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        }
+      ]
+    },
+    {
+      "name": "Lee Dallas",
+      "golfers": [
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Harris English",
+          "espn_id": "5408"
+        },
+        {
+          "name": "Nicolai Højgaard",
+          "espn_id": "11250"
+        },
+        {
+          "name": "Daniel Berger",
+          "espn_id": "9025"
+        },
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        }
+      ]
+    },
+    {
+      "name": "Libby Bahri",
+      "golfers": [
+        {
+          "name": "Rory McIlroy",
+          "espn_id": "3470"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Collin Morikawa",
+          "espn_id": "10592"
+        }
+      ]
+    },
+    {
+      "name": "Matt Laflash",
+      "golfers": [
+        {
+          "name": "Chris Gotterup",
+          "espn_id": "4690755"
+        },
+        {
+          "name": "Wyndham Clark",
+          "espn_id": "11119"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Max Homa",
+          "espn_id": "8973"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        }
+      ]
+    },
+    {
+      "name": "Maury Ore",
+      "golfers": [
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Bryson DeChambeau",
+          "espn_id": "10046"
+        },
+        {
+          "name": "Viktor Hovland",
+          "espn_id": "4364873"
+        }
+      ]
+    },
+    {
+      "name": "Max Holland",
+      "golfers": [
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Jacob Bridgeman",
+          "espn_id": "5054388"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Jake Knapp",
+          "espn_id": "9843"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        }
+      ]
+    },
+    {
+      "name": "Max Natoli",
+      "golfers": [
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        }
+      ]
+    },
+    {
+      "name": "Megan Daley",
+      "golfers": [
+        {
+          "name": "Sepp Straka",
+          "espn_id": "8961"
+        },
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Harris English",
+          "espn_id": "5408"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        }
+      ]
+    },
+    {
+      "name": "Michael Dagostino",
+      "golfers": [
+        {
+          "name": "Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Jon Rahm",
+          "espn_id": "9780"
+        }
+      ]
+    },
+    {
+      "name": "Michael Merulla",
+      "golfers": [
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Tyrrell Hatton",
+          "espn_id": "5553"
+        },
+        {
+          "name": "Chris Gotterup",
+          "espn_id": "4690755"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Cameron Smith",
+          "espn_id": "9131"
+        },
+        {
+          "name": "Viktor Hovland",
+          "espn_id": "4364873"
+        }
+      ]
+    },
+    {
+      "name": "Mike Nuxoll",
+      "golfers": [
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        }
+      ]
+    },
+    {
+      "name": "Natalia Mattar",
+      "golfers": [
+        {
+          "name": "Chris Gotterup",
+          "espn_id": "4690755"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Viktor Hovland",
+          "espn_id": "4364873"
+        },
+        {
+          "name": "Jacob Bridgeman",
+          "espn_id": "5054388"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        }
+      ]
+    },
+    {
+      "name": "Nic Howe",
+      "golfers": [
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Jon Rahm",
+          "espn_id": "9780"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        }
+      ]
+    },
+    {
+      "name": "Pat Sullivan",
+      "golfers": [
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Max Homa",
+          "espn_id": "8973"
+        },
+        {
+          "name": "Alex Noren",
+          "espn_id": "3832"
+        },
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        }
+      ]
+    },
+    {
+      "name": "Paul DeFrances",
+      "golfers": [
+        {
+          "name": "Robert MacIntyre",
+          "espn_id": "11378"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Brian Harman",
+          "espn_id": "1225"
+        }
+      ]
+    },
+    {
+      "name": "Phillip Barger",
+      "golfers": [
+        {
+          "name": "Jon Rahm",
+          "espn_id": "9780"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        },
+        {
+          "name": "Jacob Bridgeman",
+          "espn_id": "5054388"
+        },
+        {
+          "name": "Jake Knapp",
+          "espn_id": "9843"
+        }
+      ]
+    },
+    {
+      "name": "Phillip Hablinski",
+      "golfers": [
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Kurt Kitayama",
+          "espn_id": "10364"
+        },
+        {
+          "name": "Aaron Rai",
+          "espn_id": "10906"
+        },
+        {
+          "name": "Sepp Straka",
+          "espn_id": "8961"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        }
+      ]
+    },
+    {
+      "name": "Rick Hendrix",
+      "golfers": [
+        {
+          "name": "Bryson DeChambeau",
+          "espn_id": "10046"
+        },
+        {
+          "name": "Jacob Bridgeman",
+          "espn_id": "5054388"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        },
+        {
+          "name": "Marco Penge",
+          "espn_id": "4585549"
+        }
+      ]
+    },
+    {
+      "name": "Rick Tomney",
+      "golfers": [
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Robert MacIntyre",
+          "espn_id": "11378"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Collin Morikawa",
+          "espn_id": "10592"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        },
+        {
+          "name": "Brandon Holtz",
+          "espn_id": "2201886"
+        }
+      ]
+    },
+    {
+      "name": "Robbie Holland",
+      "golfers": [
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Russell Henley",
+          "espn_id": "5409"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Robert MacIntyre",
+          "espn_id": "11378"
+        }
+      ]
+    },
+    {
+      "name": "Robby Richle",
+      "golfers": [
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Wyndham Clark",
+          "espn_id": "11119"
+        }
+      ]
+    },
+    {
+      "name": "Ryan Wood",
+      "golfers": [
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Jon Rahm",
+          "espn_id": "9780"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        },
+        {
+          "name": "Sami Välimäki",
+          "espn_id": "4585548"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        }
+      ]
+    },
+    {
+      "name": "Sam Edwards",
+      "golfers": [
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Sam Burns",
+          "espn_id": "9938"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        },
+        {
+          "name": "Brian Harman",
+          "espn_id": "1225"
+        }
+      ]
+    },
+    {
+      "name": "Sam Wheeler",
+      "golfers": [
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        }
+      ]
+    },
+    {
+      "name": "Sarah Barger",
+      "golfers": [
+        {
+          "name": "Bryson DeChambeau",
+          "espn_id": "10046"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Nicolai Højgaard",
+          "espn_id": "11250"
+        }
+      ]
+    },
+    {
+      "name": "Scott Watson",
+      "golfers": [
+        {
+          "name": "Bryson DeChambeau",
+          "espn_id": "10046"
+        },
+        {
+          "name": "Justin Rose",
+          "espn_id": "569"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Jason Day",
+          "espn_id": "1680"
+        },
+        {
+          "name": "Wyndham Clark",
+          "espn_id": "11119"
+        }
+      ]
+    },
+    {
+      "name": "Stavro Najjar",
+      "golfers": [
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Jake Knapp",
+          "espn_id": "9843"
+        }
+      ]
+    },
+    {
+      "name": "Stuart Macfarlane",
+      "golfers": [
+        {
+          "name": "Harris English",
+          "espn_id": "5408"
+        },
+        {
+          "name": "Chris Gotterup",
+          "espn_id": "4690755"
+        },
+        {
+          "name": "Jacob Bridgeman",
+          "espn_id": "5054388"
+        },
+        {
+          "name": "Jason Day",
+          "espn_id": "1680"
+        },
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        }
+      ]
+    },
+    {
+      "name": "Susan Little",
+      "golfers": [
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Cameron Young",
+          "espn_id": "4425906"
+        },
+        {
+          "name": "Brooks Koepka",
+          "espn_id": "6798"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        }
+      ]
+    },
+    {
+      "name": "Thomas Monaghan",
+      "golfers": [
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Bryson DeChambeau",
+          "espn_id": "10046"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Robert MacIntyre",
+          "espn_id": "11378"
+        },
+        {
+          "name": "Gary Woodland",
+          "espn_id": "3550"
+        },
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        }
+      ]
+    },
+    {
+      "name": "Tim Green",
+      "golfers": [
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        },
+        {
+          "name": "Jason Day",
+          "espn_id": "1680"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Matt Fitzpatrick",
+          "espn_id": "9037"
+        },
+        {
+          "name": "Cameron Young",
+          "espn_id": "4425906"
+        }
+      ]
+    },
+    {
+      "name": "Tony Grucza",
+      "golfers": [
+        {
+          "name": "Xabder Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Jon Rahm",
+          "espn_id": "9780"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Shane Lowry",
+          "espn_id": "4587"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        },
+        {
+          "name": "Akshay Bhatia",
+          "espn_id": "4419142"
+        }
+      ]
+    },
+    {
+      "name": "virginia carew",
+      "golfers": [
+        {
+          "name": "Scottie Scheffler",
+          "espn_id": "9478"
+        },
+        {
+          "name": "Harris English",
+          "espn_id": "5408"
+        },
+        {
+          "name": "Corey Conners",
+          "espn_id": "9126"
+        },
+        {
+          "name": "Russell Henley",
+          "espn_id": "5409"
+        },
+        {
+          "name": "Sepp Straka",
+          "espn_id": "8961"
+        },
+        {
+          "name": "Wyndham Clark",
+          "espn_id": "11119"
+        }
+      ]
+    },
+    {
+      "name": "Will Allen",
+      "golfers": [
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Hideki Matsuyama",
+          "espn_id": "5860"
+        },
+        {
+          "name": "Ludvig Aberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Min Woo Lee",
+          "espn_id": "4410932"
+        },
+        {
+          "name": "Jordan Spieth",
+          "espn_id": "5467"
+        }
+      ]
+    },
+    {
+      "name": "Will DAgostino",
+      "golfers": [
+        {
+          "name": "Xander Schauffele",
+          "espn_id": "10140"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Cameron Young",
+          "espn_id": "4425906"
+        },
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Corey Conners",
+          "espn_id": "9126"
+        }
+      ]
+    },
+    {
+      "name": "William Lanier",
+      "golfers": [
+        {
+          "name": "Patrick Reed",
+          "espn_id": "5579"
+        },
+        {
+          "name": "Tommy Fleetwood",
+          "espn_id": "5539"
+        },
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Sepp Straka",
+          "espn_id": "8961"
+        }
+      ]
+    },
+    {
+      "name": "Willy McClintic",
+      "golfers": [
+        {
+          "name": "Ludvig Åberg",
+          "espn_id": "4375972"
+        },
+        {
+          "name": "Chris Gotterup",
+          "espn_id": "4690755"
+        },
+        {
+          "name": "Harris English",
+          "espn_id": "5408"
+        },
+        {
+          "name": "J.J. Spaun",
+          "espn_id": "10166"
+        },
+        {
+          "name": "Si Woo Kim",
+          "espn_id": "7081"
+        },
+        {
+          "name": "Adam Scott",
+          "espn_id": "388"
+        }
       ]
     }
   ]

@@ -1,8 +1,9 @@
 {
   "tournament_id": "401811941",
   "tournament_name": "Masters Tournament 2026",
-  "rules_text": "Each round, your team score is the sum of the four lowest stroke totals among your golfers that day. The pool total is the sum of those daily team scores across rounds 1–4. Lower total wins. Golfers who miss the cut contribute no score for rounds they do not complete.",
+  "rules_text": "Scoring:\n• At the end of each round, the best four scores of your selected golfers will be totaled\n• The best cumulative 4 day score will be the winner\n• All entries must have at least 4 selected golfers make the cut or the entry will be DQ'd\n• Tiebreaker -- In the event of a tie for the total pool, the entrants 5th best golfer score on Sunday will be used to determine the winner. If the tie is not broken after this, the money will be split between the tied participants.",
   "best_n": 4,
+  "min_cut_makers": 4,
   "teams": [
     {
       "name": "Example Aces",

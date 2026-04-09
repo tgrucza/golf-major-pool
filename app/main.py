@@ -58,6 +58,7 @@ async def api_standings():
             "espn_status": lb.status_text,
             "fetched_at_epoch": lb.fetched_at_epoch,
             "best_n": cfg.best_n,
+            "min_cut_makers": cfg.min_cut_makers,
             "standings": [_serialize_team(r) for r in rows],
         }
     )
@@ -74,6 +75,10 @@ def _serialize_team(row: TeamStanding) -> dict:
         "team_name": row.team_name,
         "round_totals": row.round_totals,
         "cumulative_total": row.cumulative_total,
+        "disqualified": row.disqualified,
+        "cut_pending": row.cut_pending,
+        "made_cut_count": row.made_cut_count,
+        "tiebreaker_sunday_5th": row.tiebreaker_sunday_5th,
         "golfers": [
             {
                 "name": g.name,

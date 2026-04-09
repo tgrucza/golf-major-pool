@@ -22,6 +22,8 @@ class PoolConfig(BaseModel):
     tournament_name: str | None = None
     rules_text: str = ""
     best_n: int = 4
+    """Minimum roster golfers who must make the cut; fewer DQ's the entry."""
+    min_cut_makers: int = 4
     teams: list[Team] = Field(default_factory=list)
 
 
