@@ -26,6 +26,7 @@
 
     <section class="card">
       <h2>Standings <span class="units">(vs par)</span></h2>
+      <p class="hint">Click a team name to expand the roster. Green = one of the four scores that count that round; red = not counted.</p>
       <div class="table-wrap">
         <table class="standings">
           <thead>
@@ -62,6 +63,25 @@
     const errorBox = document.getElementById("errorBox");
     const btnRefresh = document.getElementById("btnRefresh");
     const chkAuto = document.getElementById("chkAuto");
+
+    /** Team names with expanded detail rows (persists across refresh). */
+    const expandedTeams = new Set();
+
+    /** Which roster indices count toward the team total for each round (best N vs par). */
+    function indicesUsedForRound(golfers, roundIndex, bestN) {
+      const items = [];
+      golfers.forEach((g, idx) => {
+        if (!g.matched) return;
+        const raw = g.round_to_par != null ? g.round_to_par[roundIndex] : null;
+        if (raw === null || raw === undefined) return;
+        items.push({ idx, s: Number(raw) });
+      });
+      items.sort((a, b) => a.s - b.s || a.idx - b.idx);
+      const used = new Set();
+      const take = Math.min(bestN, items.length);
+      for (let k = 0; k < take; k++) used.add(items[k].idx);
+      return used;
+    }
 
     /** Score vs par for display: E, -3, +2, or decimals when needed. */
     function fmtPar(v) {
@@ -107,8 +127,10 @@
           t.toLocaleString();
         tbody.innerHTML = "";
         const rows = payload.standings || [];
+        const bestN = Number(payload.best_n) || 4;
         rows.forEach((row, i) => {
           const tr = document.createElement("tr");
+          tr.classList.add("standings-main");
           if (row.disqualified) tr.classList.add("row-dq");
           const rank = i + 1;
           const r = row.round_totals || [];
@@ -119,35 +141,56 @@
             ? "<strong>DQ</strong>"
             : "<strong>" + fmtPar(row.cumulative_total) + "</strong>";
           const fmtR = fmtPar;
-          tr.innerHTML =
-            "<td>" +
-            rank +
-            "</td>" +
-            "<td>" +
-            escapeHtml(row.team_name) +
-            "</td>" +
-            "<td>" +
-            cutCell +
-            "</td>" +
-            "<td>" +
-            fmtR(r[0]) +
-            "</td>" +
-            "<td>" +
-            fmtR(r[1]) +
-            "</td>" +
-            "<td>" +
-            fmtR(r[2]) +
-            "</td>" +
-            "<td>" +
-            fmtR(r[3]) +
-            "</td>" +
-            "<td>" +
-            totalCell +
-            "</td>" +
-            "<td>" +
-            fmtR(row.tiebreaker_sunday_5th) +
-            "</td>";
+          const name = row.team_name;
+          const detailTr = document.createElement("tr");
+          detailTr.className = "team-detail";
+          detailTr.hidden = !expandedTeams.has(name);
+          const detailTd = document.createElement("td");
+          detailTd.colSpan = 9;
+          detailTd.className = "team-detail-cell";
+          detailTd.appendChild(
+            buildGolferDetailTable(row.golfers || [], bestN, row.disqualified)
+          );
+          detailTr.appendChild(detailTd);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "team-toggle";
+          btn.setAttribute("aria-expanded", expandedTeams.has(name) ? "true" : "false");
+          btn.textContent = name;
+          btn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            if (expandedTeams.has(name)) {
+              expandedTeams.delete(name);
+              btn.setAttribute("aria-expanded", "false");
+            } else {
+              expandedTeams.add(name);
+              btn.setAttribute("aria-expanded", "true");
+            }
+            detailTr.hidden = !expandedTeams.has(name);
+          });
+
+          const tdRank = document.createElement("td");
+          tdRank.textContent = String(rank);
+          const tdName = document.createElement("td");
+          tdName.appendChild(btn);
+          tr.appendChild(tdRank);
+          tr.appendChild(tdName);
+          [
+            cutCell,
+            fmtR(r[0]),
+            fmtR(r[1]),
+            fmtR(r[2]),
+            fmtR(r[3]),
+            totalCell,
+            fmtR(row.tiebreaker_sunday_5th),
+          ].forEach((html) => {
+            const td = document.createElement("td");
+            td.innerHTML = html;
+            tr.appendChild(td);
+          });
           tbody.appendChild(tr);
+          tbody.appendChild(detailTr);
         });
       } catch (e) {
         setError(e.message || String(e));
@@ -162,6 +205,66 @@
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;");
+    }
+
+    function buildGolferDetailTable(golfers, bestN, disqualified) {
+      const wrap = document.createElement("div");
+      wrap.className = "golfer-detail-wrap";
+      if (disqualified) {
+        const note = document.createElement("p");
+        note.className = "detail-note";
+        note.textContent = "DQ — roster shown for reference; scores may not apply.";
+        wrap.appendChild(note);
+      }
+      const tbl = document.createElement("table");
+      tbl.className = "golfer-grid";
+      const thead = document.createElement("thead");
+      const hr = document.createElement("tr");
+      ["Golfer", "R1", "R2", "R3", "R4"].forEach((h) => {
+        const th = document.createElement("th");
+        th.textContent = h;
+        hr.appendChild(th);
+      });
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+      const tb = document.createElement("tbody");
+      const usedByRound = [0, 1, 2, 3].map((r) =>
+        indicesUsedForRound(golfers, r, bestN)
+      );
+
+      golfers.forEach((g, idx) => {
+        const tr = document.createElement("tr");
+        const tdName = document.createElement("td");
+        tdName.className = "golfer-name";
+        const label = g.matched
+          ? g.matched_display_name || g.name
+          : g.name + " (no match)";
+        tdName.textContent = label;
+        tr.appendChild(tdName);
+        for (let r = 0; r < 4; r++) {
+          const td = document.createElement("td");
+          const raw = g.round_to_par != null ? g.round_to_par[r] : null;
+          if (!g.matched) {
+            td.className = "score-na";
+            td.textContent = "—";
+          } else if (raw === null || raw === undefined) {
+            td.className = "score-missing";
+            td.textContent = "—";
+          } else {
+            td.textContent = fmtPar(raw);
+            if (usedByRound[r].has(idx)) {
+              td.className = "score-used";
+            } else {
+              td.className = "score-unused";
+            }
+          }
+          tr.appendChild(td);
+        }
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb);
+      wrap.appendChild(tbl);
+      return wrap;
     }
 
     btnRefresh.addEventListener("click", () => loadStandings(true));

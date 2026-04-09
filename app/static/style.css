@@ -7,6 +7,9 @@
   --accent: #3d8bfd;
   --err: #f87171;
   --border: #2a3a52;
+  --score-used: #4ade80;
+  --score-unused: #f87171;
+  --score-muted: #94a3b8;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
 
@@ -19,6 +22,9 @@
     --accent: #1d4ed8;
     --err: #b91c1c;
     --border: #e2e8f0;
+    --score-used: #15803d;
+    --score-unused: #b91c1c;
+    --score-muted: #64748b;
   }
 }
 
@@ -178,4 +184,110 @@ tr.row-dq td:nth-child(2) {
 
 code {
   font-size: 0.9em;
+}
+
+.hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+button.team-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  max-width: 100%;
+}
+
+button.team-toggle:hover {
+  text-decoration-thickness: 2px;
+}
+
+button.team-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button.team-toggle::after {
+  content: " ▼";
+  font-size: 0.65em;
+  opacity: 0.65;
+  text-decoration: none;
+  display: inline-block;
+  margin-left: 0.2em;
+}
+
+button.team-toggle[aria-expanded="false"]::after {
+  content: " ▶";
+}
+
+tr.team-detail td.team-detail-cell {
+  padding: 0.75rem 0.6rem 1rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 88%, var(--card));
+  vertical-align: top;
+}
+
+.golfer-detail-wrap {
+  max-width: 100%;
+}
+
+.detail-note {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+table.golfer-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+table.golfer-grid th,
+table.golfer-grid td {
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+table.golfer-grid th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+table.golfer-grid td:not(.golfer-name) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+table.golfer-grid .golfer-name {
+  font-weight: 500;
+}
+
+table.golfer-grid .score-used {
+  color: var(--score-used);
+  font-weight: 600;
+}
+
+table.golfer-grid .score-unused {
+  color: var(--score-unused);
+  font-weight: 500;
+}
+
+table.golfer-grid .score-missing,
+table.golfer-grid .score-na {
+  color: var(--score-muted);
+  font-weight: 400;
 }
