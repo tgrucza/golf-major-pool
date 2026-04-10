@@ -1,0 +1,2 @@
+# Procfile must use LF for Linux/Railway
+Procfile text eol=lf
