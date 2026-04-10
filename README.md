@@ -50,6 +50,26 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Use **Refresh** to bypass t
 pytest
 ```
 
+## Deploy on Railway
+
+The repo includes a [`Procfile`](Procfile) and [`runtime.txt`](runtime.txt) so [Railway](https://railway.app) can build and run the app without code changes.
+
+1. Push this project to **GitHub** (or GitLab) if it is not already remote.
+2. In Railway: **New project** → **Deploy from GitHub** → select the repo. Root directory is the project root (where `requirements.txt` lives).
+3. Railway sets **`PORT`** automatically. The **Procfile** runs:
+   `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+4. **`data/pool.json`** is part of the repo and is copied into the deploy. After you edit teams or rules, **commit and push** (or trigger **Redeploy** in Railway) so the live site picks up changes.
+5. Open the **public HTTPS URL** Railway shows (e.g. `*.up.railway.app`) and share it with your pool.
+
+**Optional environment variables** (Railway → service → **Variables**):
+
+| Variable | Purpose |
+|----------|---------|
+| `ESPN_CACHE_SECONDS` | Override cache TTL (default in app). |
+| `POOL_PATH` | Only if you change where `pool.json` lives in the image. |
+
+You do not need to set `PORT` manually.
+
 ## Notes
 
 - ESPN may change or restrict these endpoints; errors are surfaced in the UI.
